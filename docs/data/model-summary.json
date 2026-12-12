@@ -1,0 +1,30 @@
+{
+  "roc_auc": 0.6991083333333333,
+  "logistic_baseline_roc_auc": 0.610136111111111,
+  "logistic_baseline_accuracy": 0.5758333333333333,
+  "n_train": 4800,
+  "n_test": 1200,
+  "accuracy": 0.6425,
+  "target": "top-30% popularity vs bottom-40% popularity",
+  "dataset_rows": 6000,
+  "features": [
+    "danceability",
+    "energy",
+    "key",
+    "loudness_norm",
+    "mode",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo",
+    "energy_valence",
+    "dance_energy_ratio",
+    "acoustic_instrumental",
+    "tempo_bin",
+    "mode_key",
+    "vocal_prominence"
+  ],
+  "interpretation": "Popularity label in the source catalog; not Billboard placement."
+}
