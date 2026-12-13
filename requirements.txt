@@ -5,4 +5,5 @@ xgboost>=2.0
 matplotlib>=3.7
 datasets>=2.18
 shap>=0.45
+gradio>=5.0,<7
 pytest>=7

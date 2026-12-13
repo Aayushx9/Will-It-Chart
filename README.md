@@ -1,29 +1,41 @@
-# Will It Chart? · Music popularity research
+# Will It Chart? — Music Popularity Research
 
-An XGBoost study of how Spotify audio descriptors relate to a catalog popularity label. The source notebook's feature engineering is retained: energy–valence and dance–energy interactions, acoustic–instrumental product, tempo bins, loudness normalization, key/mode interaction, and vocal prominence.
+> **Project website: [Will It Chart? on GitHub Pages](https://aayushx9.github.io/Will-It-Chart/)** — verified live (HTTP 200; title matched on 2026-12-12).  
+> Repository: [Aayushx9/Will-It-Chart](https://github.com/Aayushx9/Will-It-Chart)
 
-**Project site:** `docs/index.html` (not published yet) · **Existing repository:** [Aayushx9/Will-It-Chart](https://github.com/Aayushx9/Will-It-Chart) · **Colab:** pending update of the existing repository; see `notebooks/demo.ipynb`.
+Will It Chart? studies how audio descriptors relate to a Spotify catalog popularity group. It uses engineered interactions and an XGBoost classifier to explore which measurable audio features associate with popularity in the sampled catalog. It predicts neither Billboard placement nor guaranteed chart success.
 
-![Held-out ROC curve from the reproducible XGBoost sample run](assets/plots/will-it-chart-roc.png)
+![Will It Chart? Gradio app with a manually entered audio profile and model output](assets/screenshots/interactive-demo.png)
 
-## Reproduce
+## Features and workflow
+
+- Reproducible audio-feature dataset sample and popularity-label construction.
+- Engineered energy/valence, dance/energy, acoustic/instrumental, tempo, key/mode, and vocal-prominence features.
+- Fitted XGBoost model, logistic-regression baseline, holdout metrics, and feature-importance visualization.
+- Gradio interface to edit audio-feature values and score a Spotify catalog popularity-class probability.
+
+## Run locally
 
 ```bash
 python -m venv .venv
 # Activate the environment, then:
 python -m pip install -r requirements.txt
-python -m src.demo
+python -m src.demo                 # reproduce plots and holdout results
+python -m src.app                  # launch at http://127.0.0.1:7860
 python -m pytest -q
 ```
 
-`data/spotify_tracks_sample.csv` is a seeded 6,000-row balanced sample of audio-feature records from the [Hugging Face Spotify tracks dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset). Its repository card identifies a BSD license; see [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md). To reload the full source corpus, use `load_huggingface_tracks()` in `src/will_it_chart.py`.
+## Notebook
 
-## Results
+- Walkthrough: [`notebooks/demo.ipynb`](notebooks/demo.ipynb)
+- Authored full reference notebook: [open in Google Colab](https://colab.research.google.com/github/Aayushx9/Will-It-Chart/blob/main/notebooks/original-Will_It_Chart.ipynb)
 
-The checked-in run held out 1,200 records from the 6,000-row sample and obtained ROC-AUC **0.699** and accuracy **0.643**. A median-imputed logistic-regression baseline on the same split reached ROC-AUC **0.610** and accuracy **0.576**. The feature-importance, model-comparison, ROC, and confusion-matrix visuals are regenerated from the Python run. The project target is the source dataset's popularity percentile (top 30% vs bottom 40%; middle observations are excluded), not Billboard chart placement. A score is not a guarantee of streaming popularity or actual chart entry.
+The local Gradio application runs from `src.app`; a Colab share URL is a temporary interactive-session link, not deployed hosting.
 
-## Assets, limitations, credits
+## Results and evaluation
 
-The `original-*` images preserve figures from the existing project; current-run plots live under `assets/plots/`. The model is a cross-sectional classifier over a sampled catalog. Popularity changes over time, has platform-specific meaning, and is not a causal measure of musical quality. SHAP explanation code is available as an optional dependency through `explain_shap`; no new SHAP plot is claimed for this refit.
+On the checked-in 6,000-row sample, the 1,200-record holdout gave XGBoost ROC-AUC **0.699** and accuracy **0.643**. A median-imputed logistic-regression baseline on the same split reached ROC-AUC **0.610** and accuracy **0.576**. The label contrasts the top 30% and bottom 40% Spotify popularity groups; middle observations are excluded. These results describe a catalog sample and do not establish causality or predict a future chart.
 
-The original notebook is preserved at `notebooks/original-Will_It_Chart.ipynb`. Existing project material identifies Aayush Bharadwaj as author and includes MIT licensing. GitHub Pages setup: [`DEPLOYMENT.md`](DEPLOYMENT.md).
+## Data, limitations, credits, and license
+
+The sample derives from the [Hugging Face Spotify tracks dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset); its dataset card identifies BSD licensing. Source details are in [`data/DATASET-SOURCE.md`](data/DATASET-SOURCE.md). Catalog popularity is platform-specific and time-dependent, not a measure of musical quality. The project credits Aayush Bharadwaj and retains the repository's MIT license. GitHub Pages is a static project presentation, not an inference service.
